@@ -1,0 +1,132 @@
+name: CI/CD — Fraud Investigation Agent
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+env:
+  AWS_REGION: eu-west-2
+  ECR_REPOSITORY: fraud-investigation-agent
+  ECS_CLUSTER: fraud-investigation-cluster
+  ECS_SERVICE: fraud-investigation-service
+
+jobs:
+  test:
+    name: Run Test Suite
+    runs-on: ubuntu-latest
+
+    services:
+      opensearch:
+        image: opensearchproject/opensearch:2.11.0
+        env:
+          discovery.type: single-node
+          DISABLE_SECURITY_PLUGIN: "true"
+          OPENSEARCH_JAVA_OPTS: "-Xms512m -Xmx512m"
+        ports:
+          - 9201:9200
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install uv
+        run: pip install uv
+
+      - name: Install dependencies
+        run: uv sync --python 3.13
+
+      - name: Index policy documents for tests
+        env:
+          OPENSEARCH_HOST: localhost
+          OPENSEARCH_PORT: 9201
+          OPENSEARCH_INDEX: amex-fraud-policies-test
+        run: uv run python rag/indexer.py
+
+      - name: Run test suite
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENSEARCH_HOST: localhost
+          OPENSEARCH_PORT: 9201
+          OPENSEARCH_INDEX: amex-fraud-policies-test
+          LANGFUSE_PUBLIC_KEY: ${{ secrets.LANGFUSE_PUBLIC_KEY }}
+          LANGFUSE_SECRET_KEY: ${{ secrets.LANGFUSE_SECRET_KEY }}
+          LANGFUSE_HOST: https://cloud.langfuse.com
+          GUARDRAIL_CONFIDENCE_THRESHOLD: "0.60"
+          PRIMARY_MODEL: claude-sonnet-4-5
+        run: uv run pytest tests/ -v --tb=short
+
+  build-and-deploy:
+    name: Build and Deploy to ECS
+    runs-on: ubuntu-latest
+    needs: test
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Login to Amazon ECR
+        id: login-ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Build and push API image
+        env:
+          ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
+          IMAGE_TAG: ${{ github.sha }}
+        run: |
+          docker build -t $ECR_REGISTRY/$ECR_REPOSITORY:api-$IMAGE_TAG \
+            -f infra/docker/Dockerfile .
+          docker tag $ECR_REGISTRY/$ECR_REPOSITORY:api-$IMAGE_TAG \
+            $ECR_REGISTRY/$ECR_REPOSITORY:api-latest
+          docker push $ECR_REGISTRY/$ECR_REPOSITORY:api-$IMAGE_TAG
+          docker push $ECR_REGISTRY/$ECR_REPOSITORY:api-latest
+
+      - name: Build and push Streamlit image
+        env:
+          ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
+          IMAGE_TAG: ${{ github.sha }}
+        run: |
+          docker build -t $ECR_REGISTRY/$ECR_REPOSITORY:streamlit-$IMAGE_TAG \
+            -f infra/docker/Dockerfile.streamlit .
+          docker tag $ECR_REGISTRY/$ECR_REPOSITORY:streamlit-$IMAGE_TAG \
+            $ECR_REGISTRY/$ECR_REPOSITORY:streamlit-latest
+          docker push $ECR_REGISTRY/$ECR_REPOSITORY:streamlit-$IMAGE_TAG
+          docker push $ECR_REGISTRY/$ECR_REPOSITORY:streamlit-latest
+
+      - name: Update ECS task definition — API image
+        id: task-def-api
+        uses: aws-actions/amazon-ecs-render-task-definition@v1
+        with:
+          task-definition: infra/ecs/task-definition.json
+          container-name: fraud-investigation-api
+          image: ${{ steps.login-ecr.outputs.registry }}/${{ env.ECR_REPOSITORY }}:api-${{ github.sha }}
+
+      - name: Update ECS task definition — Streamlit image
+        id: task-def-streamlit
+        uses: aws-actions/amazon-ecs-render-task-definition@v1
+        with:
+          task-definition: ${{ steps.task-def-api.outputs.task-definition }}
+          container-name: fraud-streamlit
+          image: ${{ steps.login-ecr.outputs.registry }}/${{ env.ECR_REPOSITORY }}:streamlit-${{ github.sha }}
+
+      - name: Deploy to ECS
+        uses: aws-actions/amazon-ecs-deploy-task-definition@v1
+        with:
+          task-definition: ${{ steps.task-def-streamlit.outputs.task-definition }}
+          service: ${{ env.ECS_SERVICE }}
+          cluster: ${{ env.ECS_CLUSTER }}
+          wait-for-service-stability: true

@@ -1,0 +1,37 @@
+[
+  {
+    "chunk_id": "DISP-001",
+    "policy_id": "POL-DISPUTE-001",
+    "policy_name": "Card Dispute Resolution Policy",
+    "category": "DISPUTE",
+    "content": "American Express cardmembers may raise a dispute for any transaction they do not recognise or believe to be unauthorised. Disputes must be raised within 120 days of the transaction posting date. For transactions above £500, a Dispute Case Manager must be assigned within 24 hours of case creation. All dispute investigations must be completed within 30 calendar days in accordance with UK FCA guidelines and the Payment Services Regulations 2017."
+  },
+  {
+    "chunk_id": "DISP-002",
+    "policy_id": "POL-DISPUTE-001",
+    "policy_name": "Card Dispute Resolution Policy",
+    "category": "DISPUTE",
+    "content": "Provisional credits may be issued to the cardmember account during an active dispute investigation for amounts exceeding £100. Provisional credits must not be issued for disputes flagged as potential friendly fraud. Friendly fraud indicators include: cardmember has a history of more than 3 disputes in a 12-month period, merchant has fulfilled order confirmation with tracking evidence, or transaction was made using chip-and-PIN with card-present confirmation."
+  },
+  {
+    "chunk_id": "DISP-003",
+    "policy_id": "POL-DISPUTE-001",
+    "policy_name": "Card Dispute Resolution Policy",
+    "category": "DISPUTE",
+    "content": "Dispute outcomes are classified as: APPROVED (chargeback initiated, merchant debited), DECLINED (evidence supports merchant, cardmember liability confirmed), ESCALATED (requires senior review or regulatory involvement), or REQUEST_INFO (additional documentation required from cardmember or merchant). All DECLINED decisions on disputes above £1,000 must be reviewed by a compliance officer before communication to the cardmember."
+  },
+  {
+    "chunk_id": "DISP-004",
+    "policy_id": "POL-DISPUTE-002",
+    "policy_name": "Chargeback Eligibility Guidelines",
+    "category": "DISPUTE",
+    "content": "Chargebacks are eligible under the following reason codes: (1) Unauthorised transaction — no cardholder authorisation obtained; (2) Item not received — goods or services not delivered within agreed timeframe; (3) Item significantly not as described — material discrepancy between advertised and received goods; (4) Credit not processed — merchant agreed refund not reflected within 10 business days. Chargebacks are not eligible where the cardmember authorised the transaction and received the goods or services as described."
+  },
+  {
+    "chunk_id": "DISP-005",
+    "policy_id": "POL-DISPUTE-002",
+    "policy_name": "Chargeback Eligibility Guidelines",
+    "category": "DISPUTE",
+    "content": "For international transactions disputed on the basis of non-recognition, the investigation must include geo-location analysis of the cardmember's device at the time of transaction, a review of prior transaction patterns in the same merchant country, and confirmation of whether the physical card was in the cardmember's possession. Disputes involving transactions in high-risk jurisdictions (as defined in the AmEx Global Risk Register) require mandatory escalation to the Fraud Operations Centre."
+  }
+]

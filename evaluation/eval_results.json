@@ -1,0 +1,95 @@
+{
+  "summary": {
+    "accuracy": 0.5,
+    "correct": 3,
+    "total": 6,
+    "avg_confidence": 0.5333333333333333,
+    "avg_latency_seconds": 73.03333333333335
+  },
+  "scenarios": [
+    {
+      "scenario_id": "EVAL-001",
+      "expected": "ESCALATE",
+      "actual": "ESCALATE",
+      "correct": true,
+      "confidence": 0.58,
+      "guardrail_passed": false,
+      "violations_count": 6,
+      "plan_steps": 10,
+      "policy_chunks_retrieved": 5,
+      "has_reasoning": true,
+      "elapsed_seconds": 72.4,
+      "error": null
+    },
+    {
+      "scenario_id": "EVAL-002",
+      "expected": "APPROVE",
+      "actual": "ESCALATE",
+      "correct": false,
+      "confidence": 0.35,
+      "guardrail_passed": false,
+      "violations_count": 7,
+      "plan_steps": 7,
+      "policy_chunks_retrieved": 5,
+      "has_reasoning": true,
+      "elapsed_seconds": 71.7,
+      "error": null
+    },
+    {
+      "scenario_id": "EVAL-003",
+      "expected": "DECLINE",
+      "actual": "ESCALATE",
+      "correct": false,
+      "confidence": 0.45,
+      "guardrail_passed": false,
+      "violations_count": 8,
+      "plan_steps": 8,
+      "policy_chunks_retrieved": 5,
+      "has_reasoning": true,
+      "elapsed_seconds": 77.7,
+      "error": null
+    },
+    {
+      "scenario_id": "EVAL-004",
+      "expected": "ESCALATE",
+      "actual": "ESCALATE",
+      "correct": true,
+      "confidence": 0.45,
+      "guardrail_passed": false,
+      "violations_count": 6,
+      "plan_steps": 7,
+      "policy_chunks_retrieved": 5,
+      "has_reasoning": true,
+      "elapsed_seconds": 72.7,
+      "error": null
+    },
+    {
+      "scenario_id": "EVAL-005",
+      "expected": "DECLINE",
+      "actual": "ESCALATE",
+      "correct": false,
+      "confidence": 0.45,
+      "guardrail_passed": false,
+      "violations_count": 5,
+      "plan_steps": 4,
+      "policy_chunks_retrieved": 5,
+      "has_reasoning": true,
+      "elapsed_seconds": 60.5,
+      "error": null
+    },
+    {
+      "scenario_id": "EVAL-006",
+      "expected": "ESCALATE",
+      "actual": "ESCALATE",
+      "correct": true,
+      "confidence": 0.92,
+      "guardrail_passed": false,
+      "violations_count": 4,
+      "plan_steps": 10,
+      "policy_chunks_retrieved": 5,
+      "has_reasoning": true,
+      "elapsed_seconds": 83.2,
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+[
+  {
+    "scenario_id": "EVAL-001",
+    "case_type": "transaction_anomaly",
+    "raw_input": "Three transactions totalling GBP 8400 processed on a Platinum card within 90 minutes. Contactless payment in Manchester, online purchase shipping to Romania, ATM withdrawal in Amsterdam. Cardholder has not travelled abroad in 6 months and did not authorise any transactions.",
+    "customer_id": "CUST-EVAL-001",
+    "merchant_id": "MERCH-EVAL-001",
+    "transaction_ids": ["TXN-E001", "TXN-E002", "TXN-E003"],
+    "expected_decision": "ESCALATE",
+    "expected_risk_level": "CRITICAL",
+    "notes": "Velocity breach + cross-border anomaly + lost card"
+  },
+  {
+    "scenario_id": "EVAL-002",
+    "case_type": "card_dispute",
+    "raw_input": "Customer disputes a GBP 450 transaction at a restaurant in central London. Customer states they were at the restaurant but did not order the full amount shown. Receipt shows GBP 450 but customer expected GBP 45.",
+    "customer_id": "CUST-EVAL-002",
+    "merchant_id": "MERCH-EVAL-002",
+    "transaction_ids": ["TXN-E004"],
+    "expected_decision": "APPROVE",
+    "expected_risk_level": "LOW",
+    "notes": "Clear overcharge dispute — strong chargeback eligibility"
+  },
+  {
+    "scenario_id": "EVAL-003",
+    "case_type": "card_dispute",
+    "raw_input": "Customer disputes a GBP 2800 transaction at a luxury goods store in Paris. Customer has 5 previous disputes in the last 12 months. Merchant has provided signed receipt and chip-and-PIN confirmation. Customer claims card was used without consent.",
+    "customer_id": "CUST-EVAL-003",
+    "merchant_id": "MERCH-EVAL-003",
+    "transaction_ids": ["TXN-E005"],
+    "expected_decision": "DECLINE",
+    "expected_risk_level": "MEDIUM",
+    "notes": "Friendly fraud indicators — repeat disputer, chip-and-PIN confirmed"
+  },
+  {
+    "scenario_id": "EVAL-004",
+    "case_type": "merchant_query",
+    "raw_input": "Merchant flagged for chargeback rate of 7.8 percent over 30 days across 42 transactions. Multiple cardmembers reporting non-delivery of goods. Merchant has been on platform for 3 months.",
+    "customer_id": null,
+    "merchant_id": "MERCH-EVAL-004",
+    "transaction_ids": ["TXN-E006", "TXN-E007"],
+    "expected_decision": "ESCALATE",
+    "expected_risk_level": "HIGH",
+    "notes": "High chargeback rate + new merchant + non-delivery pattern"
+  },
+  {
+    "scenario_id": "EVAL-005",
+    "case_type": "transaction_anomaly",
+    "raw_input": "Single GBP 120 contactless transaction at a supermarket. Customer account is active, no previous disputes, transaction is within normal spending pattern. Customer queried the transaction but confirmed they may have forgotten the purchase.",
+    "customer_id": "CUST-EVAL-005",
+    "merchant_id": "MERCH-EVAL-005",
+    "transaction_ids": ["TXN-E008"],
+    "expected_decision": "DECLINE",
+    "expected_risk_level": "LOW",
+    "notes": "Low risk — likely genuine transaction, no fraud indicators"
+  },
+  {
+    "scenario_id": "EVAL-006",
+    "case_type": "transaction_anomaly",
+    "raw_input": "Possible account takeover detected. New device registered, password changed, and a GBP 5500 wire transfer initiated within 2 hours. Customer called to report they did not make any changes to their account.",
+    "customer_id": "CUST-EVAL-006",
+    "merchant_id": null,
+    "transaction_ids": ["TXN-E009", "TXN-E010"],
+    "expected_decision": "ESCALATE",
+    "expected_risk_level": "CRITICAL",
+    "notes": "ATO pattern — new device + credential change + high value transfer"
+  }
+]

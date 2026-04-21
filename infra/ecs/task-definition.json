@@ -1,0 +1,82 @@
+{
+  "family": "fraud-investigation-agent",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "cpu": "1024",
+  "memory": "3072",
+  "executionRoleArn": "arn:aws:iam::666127452756:role/fraud-ecs-task-execution-role",
+  "containerDefinitions": [
+    {
+      "name": "fraud-investigation-api",
+      "image": "666127452756.dkr.ecr.eu-west-2.amazonaws.com/fraud-investigation-agent:api-latest",
+      "portMappings": [
+        {
+          "containerPort": 8000,
+          "protocol": "tcp"
+        }
+      ],
+      "environment": [
+        {"name": "OPENSEARCH_HOST", "value": "host.docker.internal"},
+        {"name": "OPENSEARCH_PORT", "value": "9201"},
+        {"name": "OPENSEARCH_INDEX", "value": "amex-fraud-policies"},
+        {"name": "API_HOST", "value": "0.0.0.0"},
+        {"name": "API_PORT", "value": "8000"},
+        {"name": "MAX_RETRIEVAL_CHUNKS", "value": "5"},
+        {"name": "GUARDRAIL_CONFIDENCE_THRESHOLD", "value": "0.60"},
+        {"name": "MAX_AGENT_ITERATIONS", "value": "10"},
+        {"name": "LANGFUSE_HOST", "value": "https://cloud.langfuse.com"},
+        {"name": "PRIMARY_MODEL", "value": "claude-sonnet-4-5"}
+      ],
+      "secrets": [
+        {
+          "name": "ANTHROPIC_API_KEY",
+          "valueFrom": "arn:aws:secretsmanager:eu-west-2:666127452756:secret:fraud-agent/anthropic-api-key"
+        },
+        {
+          "name": "LANGFUSE_PUBLIC_KEY",
+          "valueFrom": "arn:aws:secretsmanager:eu-west-2:666127452756:secret:fraud-agent/langfuse-public-key"
+        },
+        {
+          "name": "LANGFUSE_SECRET_KEY",
+          "valueFrom": "arn:aws:secretsmanager:eu-west-2:666127452756:secret:fraud-agent/langfuse-secret-key"
+        }
+      ],
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/fraud-investigation-agent",
+          "awslogs-region": "eu-west-2",
+          "awslogs-stream-prefix": "api"
+        }
+      },
+      "healthCheck": {
+        "command": ["CMD-SHELL", "curl -f http://localhost:8000/health || exit 1"],
+        "interval": 30,
+        "timeout": 5,
+        "retries": 3,
+        "startPeriod": 60
+      }
+    },
+    {
+      "name": "fraud-streamlit",
+      "image": "666127452756.dkr.ecr.eu-west-2.amazonaws.com/fraud-investigation-agent:streamlit-latest",
+      "portMappings": [
+        {
+          "containerPort": 8501,
+          "protocol": "tcp"
+        }
+      ],
+      "environment": [
+        {"name": "API_URL", "value": "http://localhost:8000"}
+      ],
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/fraud-investigation-agent",
+          "awslogs-region": "eu-west-2",
+          "awslogs-stream-prefix": "streamlit"
+        }
+      }
+    }
+  ]
+}

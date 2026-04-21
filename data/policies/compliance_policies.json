@@ -1,0 +1,37 @@
+[
+  {
+    "chunk_id": "COMP-001",
+    "policy_id": "POL-COMP-001",
+    "policy_name": "Regulatory Compliance and Decision Governance Policy",
+    "category": "COMPLIANCE",
+    "content": "All automated decisions made by AI or ML systems in relation to fraud determinations or dispute outcomes must be explainable and auditable. Decisions must not be based solely on protected characteristics as defined under the Equality Act 2010. Each AI-assisted decision must be accompanied by a structured reasoning trail that can be retrieved and reviewed by a human compliance officer within 24 hours of a regulatory request. Systems producing decisions without interpretable reasoning chains are non-compliant with FCA PS7/21 guidance on algorithmic decision-making."
+  },
+  {
+    "chunk_id": "COMP-002",
+    "policy_id": "POL-COMP-001",
+    "policy_name": "Regulatory Compliance and Decision Governance Policy",
+    "category": "COMPLIANCE",
+    "content": "All fraud and dispute decisions must be consistent with the Consumer Duty obligations introduced under FCA PS22/9. This requires that outcomes for retail customers are fair, that decisions do not cause foreseeable harm, and that customers receive clear and timely communication of decisions and their right to appeal. Decisions that result in financial loss to the customer must include a clearly documented rationale and signposting to the Financial Ombudsman Service."
+  },
+  {
+    "chunk_id": "COMP-003",
+    "policy_id": "POL-COMP-002",
+    "policy_name": "Data Handling and Privacy Policy for Investigations",
+    "category": "COMPLIANCE",
+    "content": "All personal data processed during fraud and dispute investigations must comply with UK GDPR and the Data Protection Act 2018. Transaction data, device identifiers, and behavioural signals must only be retained for as long as necessary for the investigation and no longer than 7 years for regulatory purposes. Access to investigation data is restricted to authorised fraud operations and compliance personnel. Any sharing of investigation data with third parties must be subject to a Data Sharing Agreement and documented in the Data Processing Register."
+  },
+  {
+    "chunk_id": "COMP-004",
+    "policy_id": "POL-COMP-002",
+    "policy_name": "Data Handling and Privacy Policy for Investigations",
+    "category": "COMPLIANCE",
+    "content": "Automated profiling of cardmembers for fraud risk must be disclosed in the cardmember agreement and privacy notice. Cardmembers have the right to request human review of any automated fraud decision that significantly affects them, in accordance with Article 22 of UK GDPR. Requests for human review must be acknowledged within 3 business days and completed within 30 calendar days."
+  },
+  {
+    "chunk_id": "COMP-005",
+    "policy_id": "POL-COMP-003",
+    "policy_name": "Escalation and Threshold Policy",
+    "category": "COMPLIANCE",
+    "content": "The following conditions mandate immediate escalation to a human senior investigator and must not be resolved by automated systems alone: (1) Any case involving a vulnerable customer as flagged in the customer profile; (2) Any transaction anomaly linked to suspected organised crime or money laundering; (3) Any dispute where the cardmember has indicated intent to contact the Financial Ombudsman; (4) Any case where the AI confidence score falls below 0.75; (5) Any case involving potential sanctions exposure or PEP (Politically Exposed Person) status."
+  }
+]
